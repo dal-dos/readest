@@ -3108,5 +3108,9 @@
   "Unable to register Readest with this server. Check the server address.": "이 서버에 Readest를 등록할 수 없습니다. 서버 주소를 확인하세요.",
   "The sign-in didn’t finish. Start it again from Settings.": "로그인이 완료되지 않았습니다. 설정에서 다시 시작하세요.",
   "Sign-in did not complete in time": "로그인이 제시간에 완료되지 않았습니다",
-  "Updating X-Ray…": "X-Ray 업데이트 중…"
+  "Updating X-Ray…": "X-Ray 업데이트 중…",
+  "No reading progress found on Hardcover.": "Hardcover에서 독서 진행 상황을 찾을 수 없습니다.",
+  "Reading progress is already up to date.": "독서 진행 상황이 이미 최신 상태입니다.",
+  "Reading progress synced from Hardcover": "Hardcover에서 독서 진행 상황을 동기화함",
+  "Jump to your reading progress from Hardcover?": "Hardcover의 독서 진행 위치로 이동할까요?"
 }

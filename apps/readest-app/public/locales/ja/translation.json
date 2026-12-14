@@ -3108,5 +3108,9 @@
   "Unable to register Readest with this server. Check the server address.": "このサーバーに Readest を登録できません。サーバーアドレスを確認してください。",
   "The sign-in didn’t finish. Start it again from Settings.": "サインインが完了しませんでした。設定からもう一度始めてください。",
   "Sign-in did not complete in time": "サインインが時間内に完了しませんでした",
-  "Updating X-Ray…": "X-Rayを更新中…"
+  "Updating X-Ray…": "X-Rayを更新中…",
+  "No reading progress found on Hardcover.": "Hardcoverに読書の進捗が見つかりませんでした。",
+  "Reading progress is already up to date.": "読書の進捗はすでに最新です。",
+  "Reading progress synced from Hardcover": "Hardcoverから読書の進捗を同期しました",
+  "Jump to your reading progress from Hardcover?": "Hardcoverの読書の進捗にジャンプしますか？"
 }

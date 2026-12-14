@@ -3108,5 +3108,9 @@
   "Unable to register Readest with this server. Check the server address.": "Tidak dapat mendaftarkan Readest dengan pelayan ini. Semak alamat pelayan.",
   "The sign-in didn’t finish. Start it again from Settings.": "Log masuk tidak selesai. Mulakan semula dari Tetapan.",
   "Sign-in did not complete in time": "Log masuk tidak selesai dalam masa",
-  "Updating X-Ray…": "Sedang mengemas kini X-Ray…"
+  "Updating X-Ray…": "Sedang mengemas kini X-Ray…",
+  "No reading progress found on Hardcover.": "Tiada kemajuan bacaan ditemui di Hardcover.",
+  "Reading progress is already up to date.": "Kemajuan bacaan sudah terkini.",
+  "Reading progress synced from Hardcover": "Kemajuan bacaan disegerakkan dari Hardcover",
+  "Jump to your reading progress from Hardcover?": "Lompat ke kemajuan bacaan anda dari Hardcover?"
 }

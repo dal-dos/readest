@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "Nem sikerült regisztrálni a Readestet ezen a szerveren. Ellenőrizze a szerver címét.",
   "The sign-in didn’t finish. Start it again from Settings.": "A bejelentkezés nem fejeződött be. Kezdje újra a Beállításokban.",
   "Sign-in did not complete in time": "A bejelentkezés nem fejeződött be időben",
-  "Updating X-Ray…": "X-Ray frissítése folyamatban…"
+  "Updating X-Ray…": "X-Ray frissítése folyamatban…",
+  "No reading progress found on Hardcover.": "Nem található olvasási állapot a Hardcoveren.",
+  "Reading progress is already up to date.": "Az olvasási állapot már naprakész.",
+  "Reading progress synced from Hardcover": "Olvasási állapot szinkronizálva a Hardcoverből",
+  "Jump to your reading progress from Hardcover?": "Ugrás a Hardcoverről származó olvasási állapothoz?"
 }

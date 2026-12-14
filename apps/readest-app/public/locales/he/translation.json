@@ -3266,5 +3266,9 @@
   "Unable to register Readest with this server. Check the server address.": "לא ניתן לרשום את Readest בשרת הזה. בדוק את כתובת השרת.",
   "The sign-in didn’t finish. Start it again from Settings.": "ההתחברות לא הושלמה. התחל אותה מחדש מההגדרות.",
   "Sign-in did not complete in time": "ההתחברות לא הושלמה בזמן",
-  "Updating X-Ray…": "מעדכן את X-Ray…"
+  "Updating X-Ray…": "מעדכן את X-Ray…",
+  "No reading progress found on Hardcover.": "לא נמצאה התקדמות קריאה ב-Hardcover.",
+  "Reading progress is already up to date.": "התקדמות הקריאה כבר מעודכנת.",
+  "Reading progress synced from Hardcover": "התקדמות הקריאה סונכרנה מ-Hardcover",
+  "Jump to your reading progress from Hardcover?": "לקפוץ להתקדמות הקריאה שלך מ-Hardcover?"
 }

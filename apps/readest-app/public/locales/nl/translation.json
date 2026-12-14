@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "Kan Readest niet registreren bij deze server. Controleer het serveradres.",
   "The sign-in didn’t finish. Start it again from Settings.": "Het aanmelden is niet voltooid. Begin opnieuw via Instellingen.",
   "Sign-in did not complete in time": "Het aanmelden is niet op tijd voltooid",
-  "Updating X-Ray…": "X-Ray wordt bijgewerkt…"
+  "Updating X-Ray…": "X-Ray wordt bijgewerkt…",
+  "No reading progress found on Hardcover.": "Geen leesvoortgang gevonden op Hardcover.",
+  "Reading progress is already up to date.": "Leesvoortgang is al up-to-date.",
+  "Reading progress synced from Hardcover": "Leesvoortgang gesynchroniseerd vanaf Hardcover",
+  "Jump to your reading progress from Hardcover?": "Naar je leesvoortgang van Hardcover gaan?"
 }

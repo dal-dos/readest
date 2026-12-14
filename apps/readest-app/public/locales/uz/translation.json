@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "Readest’ni bu serverda roʻyxatdan oʻtkazib boʻlmadi. Server manzilini tekshiring.",
   "The sign-in didn’t finish. Start it again from Settings.": "Kirish yakunlanmadi. Uni Sozlamalardan qaytadan boshlang.",
   "Sign-in did not complete in time": "Kirish oʻz vaqtida yakunlanmadi",
-  "Updating X-Ray…": "X-Ray yangilanmoqda…"
+  "Updating X-Ray…": "X-Ray yangilanmoqda…",
+  "No reading progress found on Hardcover.": "Hardcover-da oʻqish jarayoni topilmadi.",
+  "Reading progress is already up to date.": "Oʻqish jarayoni allaqachon yangilangan.",
+  "Reading progress synced from Hardcover": "Oʻqish jarayoni Hardcover-dan sinxronlandi",
+  "Jump to your reading progress from Hardcover?": "Hardcover-dagi oʻqish jarayoniga oʻtasizmi?"
 }

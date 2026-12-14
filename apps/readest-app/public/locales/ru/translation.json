@@ -3345,5 +3345,9 @@
   "Unable to register Readest with this server. Check the server address.": "Не удалось зарегистрировать Readest на этом сервере. Проверьте адрес сервера.",
   "The sign-in didn’t finish. Start it again from Settings.": "Вход не завершён. Начните его заново в настройках.",
   "Sign-in did not complete in time": "Вход не завершён вовремя",
-  "Updating X-Ray…": "Обновление X-Ray…"
+  "Updating X-Ray…": "Обновление X-Ray…",
+  "No reading progress found on Hardcover.": "Прогресс чтения на Hardcover не найден.",
+  "Reading progress is already up to date.": "Прогресс чтения уже актуален.",
+  "Reading progress synced from Hardcover": "Прогресс чтения синхронизирован из Hardcover",
+  "Jump to your reading progress from Hardcover?": "Перейти к прогрессу чтения из Hardcover?"
 }

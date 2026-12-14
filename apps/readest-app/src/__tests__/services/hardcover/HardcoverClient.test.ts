@@ -1354,6 +1354,314 @@ describe('HardcoverClient', () => {
       });
     });
   });
+
+  describe('pullProgress', () => {
+    const book = {
+      createdAt: 1711737600000,
+      title: 'Project Hail Mary',
+      author: 'Andy Weir',
+      metadata: { isbn: '9780593135204' },
+    } as unknown as Book;
+    const textEdition = { id: 101, pages: 300, reading_format_id: 4 };
+    const audioEdition = { id: 909, pages: null, reading_format_id: 2, audio_seconds: 58000 };
+    const linked = { hardcover: { bookId: 202, title: 'Project Hail Mary' } } as BookConfig;
+
+    test('pulls page progress from a linked book without mutating Hardcover', async () => {
+      respond({ me: { id: 1 } });
+      respond({
+        books: [
+          {
+            id: 202,
+            title: 'Project Hail Mary',
+            pages: 320,
+            editions: [textEdition],
+            user_books: [
+              {
+                id: 303,
+                status_id: 2,
+                edition: textEdition,
+                user_book_reads: [
+                  {
+                    id: 505,
+                    started_at: '2026-11-01',
+                    progress_pages: 144,
+                    progress_seconds: null,
+                    edition: textEdition,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = await client.pullProgress(book, linked);
+
+      expect(result).toEqual({
+        fraction: 144 / 300,
+        unit: 'pages',
+        current: 144,
+        total: 300,
+        link: { bookId: 202, title: 'Project Hail Mary' },
+      });
+      const bodies = requestBodies();
+      const getBooks = bodies.find((body) => body.query.includes('query GetBooks'));
+      expect(getBooks?.query).toContain('progress_pages');
+      expect(getBooks?.query).toContain('progress_seconds');
+      expect(bodies.some((body) => body.query.includes('mutation '))).toBe(false);
+    });
+
+    test('resolves via ISBN and selects progress fields in QUERY_GET_EDITION', async () => {
+      respond({ me: { id: 1 } });
+      respond({
+        editions: [
+          {
+            ...textEdition,
+            book: {
+              id: 202,
+              title: 'Project Hail Mary',
+              pages: 300,
+              user_books: [
+                {
+                  id: 303,
+                  status_id: 2,
+                  edition: textEdition,
+                  user_book_reads: [
+                    {
+                      id: 505,
+                      started_at: '2026-11-01',
+                      progress_pages: 150,
+                      progress_seconds: null,
+                      edition: textEdition,
+                    },
+                  ],
+                },
+              ],
+            },
+          },
+        ],
+      });
+
+      const result = await client.pullProgress(book, {} as BookConfig);
+
+      expect(result).toEqual({
+        fraction: 0.5,
+        unit: 'pages',
+        current: 150,
+        total: 300,
+        link: { bookId: 202, title: 'Project Hail Mary' },
+      });
+      const getEdition = requestBodies().find((body) => body.query.includes('query GetEdition'));
+      expect(getEdition?.query).toContain('progress_pages');
+      expect(getEdition?.query).toContain('progress_seconds');
+    });
+
+    test('pulls time listened when the active read is on an audiobook edition', async () => {
+      respond({ me: { id: 1 } });
+      respond({
+        books: [
+          {
+            id: 202,
+            title: 'Project Hail Mary',
+            pages: 300,
+            editions: [textEdition],
+            user_books: [
+              {
+                id: 303,
+                status_id: 2,
+                edition: textEdition,
+                user_book_reads: [
+                  {
+                    id: 505,
+                    started_at: '2026-11-01',
+                    progress_pages: null,
+                    progress_seconds: 14500,
+                    edition: audioEdition,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = await client.pullProgress(book, linked);
+
+      expect(result).toEqual({
+        fraction: 0.25,
+        unit: 'seconds',
+        current: 14500,
+        total: 58000,
+        link: { bookId: 202, title: 'Project Hail Mary' },
+      });
+    });
+
+    test('falls back to page progress when an audiobook read only has progress_pages', async () => {
+      respond({ me: { id: 1 } });
+      respond({
+        books: [
+          {
+            id: 202,
+            title: 'Project Hail Mary',
+            pages: 300,
+            editions: [textEdition],
+            user_books: [
+              {
+                id: 303,
+                status_id: 2,
+                edition: audioEdition,
+                user_book_reads: [
+                  {
+                    id: 505,
+                    started_at: '2026-11-01',
+                    progress_pages: 90,
+                    progress_seconds: null,
+                    edition: audioEdition,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = await client.pullProgress(book, linked);
+
+      expect(result).toEqual({
+        fraction: 0.3,
+        unit: 'pages',
+        current: 90,
+        total: 300,
+        link: { bookId: 202, title: 'Project Hail Mary' },
+      });
+    });
+
+    test('clamps remote progress exceeding the edition total to 100%', async () => {
+      respond({ me: { id: 1 } });
+      respond({
+        books: [
+          {
+            id: 202,
+            title: 'Project Hail Mary',
+            pages: 300,
+            editions: [textEdition],
+            user_books: [
+              {
+                id: 303,
+                status_id: 2,
+                edition: textEdition,
+                user_book_reads: [
+                  {
+                    id: 505,
+                    started_at: '2026-11-01',
+                    progress_pages: 350,
+                    edition: textEdition,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      });
+
+      const result = await client.pullProgress(book, linked);
+
+      expect(result).toEqual({
+        fraction: 1,
+        unit: 'pages',
+        current: 300,
+        total: 300,
+        link: { bookId: 202, title: 'Project Hail Mary' },
+      });
+    });
+
+    test.each([
+      ['not on the user shelf', []],
+      ['no active read', [{ id: 303, status_id: 1, edition: textEdition, user_book_reads: [] }]],
+      [
+        'zero progress on the active read',
+        [
+          {
+            id: 303,
+            status_id: 2,
+            edition: textEdition,
+            user_book_reads: [
+              { id: 505, started_at: '2026-11-01', progress_pages: 0, progress_seconds: null },
+            ],
+          },
+        ],
+      ],
+      [
+        'null progress on the active read',
+        [
+          {
+            id: 303,
+            status_id: 2,
+            edition: textEdition,
+            user_book_reads: [
+              { id: 505, started_at: '2026-11-01', progress_pages: null, progress_seconds: null },
+            ],
+          },
+        ],
+      ],
+    ])('returns null when the book has %s without adding it to the library', async (_label, userBooks) => {
+      respond({ me: { id: 1 } });
+      respond({
+        books: [
+          {
+            id: 202,
+            title: 'Project Hail Mary',
+            pages: 300,
+            editions: [textEdition],
+            user_books: userBooks,
+          },
+        ],
+      });
+
+      await expect(client.pullProgress(book, linked)).resolves.toBeNull();
+      expect(requestBodies().some((body) => body.query.includes('mutation '))).toBe(false);
+    });
+
+    test('throws HardcoverUnmatchedError when the book cannot be resolved', async () => {
+      respond({ me: { id: 1 } });
+      respond({ books: [] });
+
+      await expect(client.pullProgress(book, linked)).rejects.toThrow(
+        'Unable to resolve this book in Hardcover',
+      );
+    });
+
+    test('throws HardcoverUnmatchedError when page progress exists but Hardcover has no page count', async () => {
+      respond({ me: { id: 1 } });
+      respond({
+        books: [
+          {
+            id: 202,
+            title: 'Project Hail Mary',
+            pages: null,
+            editions: [{ id: 101, pages: null, reading_format_id: 4 }],
+            user_books: [
+              {
+                id: 303,
+                status_id: 2,
+                edition: { id: 101, pages: null, reading_format_id: 4 },
+                user_book_reads: [
+                  {
+                    id: 505,
+                    started_at: '2026-11-01',
+                    progress_pages: 42,
+                    edition: { id: 101, pages: null, reading_format_id: 4 },
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      });
+
+      await expect(client.pullProgress(book, linked)).rejects.toThrow('page count');
+    });
+  });
 });
 
 describe('HardcoverClient journal batching', () => {

@@ -3108,5 +3108,9 @@
   "Unable to register Readest with this server. Check the server address.": "无法在此服务器上注册 Readest。请检查服务器地址。",
   "The sign-in didn’t finish. Start it again from Settings.": "登录未完成。请在设置中重新开始。",
   "Sign-in did not complete in time": "登录未在规定时间内完成",
-  "Updating X-Ray…": "正在更新 X-Ray…"
+  "Updating X-Ray…": "正在更新 X-Ray…",
+  "No reading progress found on Hardcover.": "在 Hardcover 上未找到阅读进度。",
+  "Reading progress is already up to date.": "阅读进度已是最新。",
+  "Reading progress synced from Hardcover": "阅读进度已从 Hardcover 同步",
+  "Jump to your reading progress from Hardcover?": "跳转到 Hardcover 上的阅读进度？"
 }

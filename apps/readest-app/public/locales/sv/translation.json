@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "Det gick inte att registrera Readest på den här servern. Kontrollera serveradressen.",
   "The sign-in didn’t finish. Start it again from Settings.": "Inloggningen slutfördes inte. Starta den igen från Inställningar.",
   "Sign-in did not complete in time": "Inloggningen slutfördes inte i tid",
-  "Updating X-Ray…": "Uppdaterar X-Ray…"
+  "Updating X-Ray…": "Uppdaterar X-Ray…",
+  "No reading progress found on Hardcover.": "Inget läsframsteg hittades på Hardcover.",
+  "Reading progress is already up to date.": "Läsframsteget är redan uppdaterat.",
+  "Reading progress synced from Hardcover": "Läsframsteg synkroniserat från Hardcover",
+  "Jump to your reading progress from Hardcover?": "Hoppa till ditt läsframsteg från Hardcover?"
 }

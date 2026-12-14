@@ -128,6 +128,7 @@ import useShortcuts from '@/hooks/useShortcuts';
 import ProofreadPopup from './ProofreadPopup';
 import { setProofreadRulesVisibility } from '@/app/reader/components/ProofreadRules';
 import ExportMarkdownDialog from './ExportMarkdownDialog';
+import HardcoverPullDialog from '../hardcover/HardcoverPullDialog';
 import Dialog from '@/components/Dialog';
 import { getQRCodeDataUrl } from '@/components/settings/integrations/QRCode';
 import QuoteCardDialog from './QuoteCardDialog';
@@ -180,7 +181,7 @@ const PositionFollowers: React.FC<{
   useXRayNames(bookKey, getView(bookKey), progress?.location, contentEpoch);
   useBookOrbitNotesSync(bookKey);
   useGrimmoryNotesSync(bookKey);
-  useHardcoverSync(bookKey);
+  const hardcoverSync = useHardcoverSync(bookKey);
   usePageboundSync(bookKey);
   useNeoDBSync(bookKey);
 
@@ -218,7 +219,13 @@ const PositionFollowers: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progress, annotationIndex, contentEpoch]);
 
-  return null;
+  return hardcoverSync?.pullPrompt ? (
+    <HardcoverPullDialog
+      prompt={hardcoverSync.pullPrompt}
+      onConfirm={hardcoverSync.confirmPull}
+      onCancel={hardcoverSync.dismissPull}
+    />
+  ) : null;
 };
 
 // Below `sm` (or short landscape) the note editor and the dictionary are bottom

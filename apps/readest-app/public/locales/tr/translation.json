@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "Readest bu sunucuya kaydedilemedi. Sunucu adresini kontrol edin.",
   "The sign-in didn’t finish. Start it again from Settings.": "Oturum açma tamamlanmadı. Ayarlar'dan yeniden başlatın.",
   "Sign-in did not complete in time": "Oturum açma zamanında tamamlanmadı",
-  "Updating X-Ray…": "X-Ray güncelleniyor…"
+  "Updating X-Ray…": "X-Ray güncelleniyor…",
+  "No reading progress found on Hardcover.": "Hardcover'da okuma ilerlemesi bulunamadı.",
+  "Reading progress is already up to date.": "Okuma ilerlemesi zaten güncel.",
+  "Reading progress synced from Hardcover": "Okuma ilerlemesi Hardcover'dan senkronize edildi",
+  "Jump to your reading progress from Hardcover?": "Hardcover'daki okuma ilerlemenize atlayalım mı?"
 }

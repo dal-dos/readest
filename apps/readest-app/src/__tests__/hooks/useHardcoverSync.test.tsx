@@ -16,13 +16,14 @@ const h = vi.hoisted(() => {
     };
   };
 
-  const book = { hash: 'h1', format: 'EPUB', metaHash: 'm1' };
+  const book = { hash: 'h1', title: 'Test Book', format: 'EPUB', metaHash: 'm1' };
 
   return {
     makeStore,
     UnmatchedError: class extends Error {},
     AuthError: class extends Error {},
     book,
+    isFixedLayout: false,
     // Mutable settings — tests flip `hardcover.autoSync` between renders.
     settings: {
       hardcover: {
@@ -44,15 +45,36 @@ const h = vi.hoisted(() => {
       hardcover: undefined as { bookId: number; title: string } | undefined,
     },
     state: {
-      progress: { location: 'cfi-loc' } as { location: string } | null,
+      progress: {
+        location: 'cfi-loc',
+        sectionLabel: 'Chapter 1',
+        pageinfo: { current: 9, next: 10, total: 100 },
+        section: { current: 0, next: 1, total: 10 },
+      } as {
+        location: string;
+        sectionLabel?: string;
+        pageinfo?: { current: number; next: number; total: number };
+        section?: { current: number; next: number; total: number };
+      } | null,
     },
     resolvedLink: { bookId: 202, title: 'Resolved Title' },
+    view: {
+      goToFraction: vi.fn(),
+      select: vi.fn(),
+    },
     setSettingsMock: vi.fn(),
     saveSettingsMock: vi.fn(async () => {}),
     setConfigMock: vi.fn(),
     saveConfigMock: vi.fn(async () => {}),
     clientCtorMock: vi.fn(),
     pushProgressMock: vi.fn(async () => ({ bookId: 202, title: 'Resolved Title' })),
+    pullProgressMock: vi.fn(async () => ({
+      fraction: 0.48,
+      unit: 'pages' as 'pages' | 'seconds',
+      current: 144,
+      total: 300,
+      link: { bookId: 202, title: 'Resolved Title' },
+    })),
     syncBookNotesMock: vi.fn(async () => ({
       inserted: 1,
       updated: 0,
@@ -69,7 +91,13 @@ vi.mock('@/context/EnvContext', () => ({
 }));
 
 vi.mock('@/hooks/useTranslation', () => ({
-  useTranslation: () => (s: string) => s,
+  useTranslation: () => (s: string, params?: Record<string, string | number>) =>
+    params
+      ? Object.entries(params).reduce(
+          (acc, [key, value]) => acc.replace(`{{${key}}}`, String(value)),
+          s,
+        )
+      : s,
 }));
 
 vi.mock('@/store/settingsStore', () => ({
@@ -84,15 +112,22 @@ vi.mock('@/store/bookDataStore', () => ({
   ...bookDataStoreHooks(
     h.makeStore({
       getConfig: () => h.config,
-      getBookData: () => ({ book: h.book }),
+      getBookData: () => ({ book: h.book, isFixedLayout: h.isFixedLayout }),
       setConfig: h.setConfigMock,
       saveConfig: h.saveConfigMock,
     }),
   ),
 }));
 
+vi.mock('@/store/readerStore', () => ({
+  useReaderStore: h.makeStore({
+    getView: () => h.view,
+  }),
+}));
+
 vi.mock('@/store/readerProgressStore', () => ({
   useBookProgress: () => h.state.progress,
+  getBookProgress: () => h.state.progress,
 }));
 
 vi.mock('@/services/hardcover', () => ({
@@ -102,6 +137,9 @@ vi.mock('@/services/hardcover', () => ({
     }
     pushProgress() {
       return h.pushProgressMock();
+    }
+    pullProgress() {
+      return h.pullProgressMock();
     }
     syncBookNotes() {
       return h.syncBookNotesMock();
@@ -154,12 +192,28 @@ const dispatch = (name: string, detail: unknown) =>
 
 beforeEach(() => {
   vi.useFakeTimers();
+  h.book.format = 'EPUB';
+  h.isFixedLayout = false;
   h.settings.hardcover = { enabled: true, accessToken: 'tok', autoSync: false, lastSyncedAt: 0 };
   h.config = { progress: [5, 100], booknotes: [], hardcover: undefined };
-  h.state.progress = { location: 'cfi-loc' };
+  h.state.progress = {
+    location: 'cfi-loc',
+    sectionLabel: 'Chapter 1',
+    pageinfo: { current: 9, next: 10, total: 100 },
+    section: { current: 0, next: 1, total: 10 },
+  };
   h.clientCtorMock.mockClear();
   h.pushProgressMock.mockClear();
+  h.pullProgressMock.mockReset().mockResolvedValue({
+    fraction: 0.48,
+    unit: 'pages',
+    current: 144,
+    total: 300,
+    link: { bookId: 202, title: 'Resolved Title' },
+  });
   h.syncBookNotesMock.mockClear();
+  h.view.goToFraction.mockClear();
+  h.view.select.mockClear();
   h.setSettingsMock.mockClear();
   h.saveSettingsMock.mockClear();
   h.setConfigMock.mockClear();
@@ -329,7 +383,7 @@ describe('useHardcoverSync remembers the matched book (#5846)', () => {
 
     expect(h.toasts).toEqual([
       {
-        message: 'Hardcover progress sync failed: {{error}}',
+        message: 'Hardcover progress sync failed: Unable to resolve this book in Hardcover',
         type: 'error',
       },
     ]);
@@ -514,5 +568,216 @@ describe('useHardcoverSync client sharing', () => {
     });
     expect(h.syncBookNotesMock).toHaveBeenCalledTimes(2);
     expect(maxActive).toBe(1);
+  });
+});
+
+describe('useHardcoverSync manual pull progress', () => {
+  test('opens a confirmation prompt with local and Hardcover previews without jumping yet', async () => {
+    const { result } = renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+
+    expect(h.pullProgressMock).toHaveBeenCalledTimes(1);
+    expect(h.setConfigMock).toHaveBeenCalledWith('h1-view1', { hardcover: h.resolvedLink });
+    expect(h.view.goToFraction).not.toHaveBeenCalled();
+    expect(result.current.pullPrompt).toEqual({
+      bookTitle: 'Test Book',
+      localPreview: 'Chapter 1 (10.00%)',
+      remotePreview: 'Page 144 of 300 (48.00%)',
+      remote: {
+        fraction: 0.48,
+        unit: 'pages',
+        current: 144,
+        total: 300,
+        link: h.resolvedLink,
+      },
+      isFixedLayout: false,
+    });
+  });
+
+  test('confirmPull jumps reflowable view, suppresses immediate auto-push echo, and resumes auto-push later', async () => {
+    h.settings.hardcover.autoSync = true;
+    const { result, rerender } = renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+
+    act(() => {
+      result.current.confirmPull();
+    });
+
+    expect(result.current.pullPrompt).toBeNull();
+    expect(h.view.goToFraction).toHaveBeenCalledWith(0.48);
+    expect(h.setSettingsMock).toHaveBeenCalled();
+    expect(h.toasts).toEqual([
+      { message: 'Reading progress synced from Hardcover', type: 'success' },
+    ]);
+
+    // The relocate triggered by goToFraction must NOT echo back to Hardcover.
+    h.state.progress = {
+      location: 'cfi-loc-pulled',
+      sectionLabel: 'Chapter 5',
+      pageinfo: { current: 47, next: 48, total: 100 },
+    };
+    rerender();
+    await advance(HARDCOVER_SYNC_DEBOUNCE_MS + 100);
+    expect(h.pushProgressMock).not.toHaveBeenCalled();
+
+    // A subsequent page turn resumes auto-pushing as normal.
+    h.state.progress = {
+      location: 'cfi-loc-next',
+      sectionLabel: 'Chapter 5',
+      pageinfo: { current: 48, next: 49, total: 100 },
+    };
+    rerender();
+    await advance(HARDCOVER_SYNC_DEBOUNCE_MS + 100);
+    expect(h.pushProgressMock).toHaveBeenCalledTimes(1);
+  });
+
+  test('confirmPull navigates fixed-layout books by page index', async () => {
+    h.book.format = 'PDF';
+    h.isFixedLayout = true;
+    h.state.progress = {
+      location: 'page-1',
+      section: { current: 0, next: 1, total: 200 },
+    };
+    const { result } = renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+
+    act(() => {
+      result.current.confirmPull();
+    });
+
+    // 48% of 200 pages = page 96 -> 0-based index 95
+    expect(h.view.select).toHaveBeenCalledWith(95);
+    expect(h.view.goToFraction).not.toHaveBeenCalled();
+  });
+
+  test('dismissPull closes the prompt without jumping or pushing', async () => {
+    const { result } = renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+    expect(result.current.pullPrompt).not.toBeNull();
+
+    act(() => {
+      result.current.dismissPull();
+    });
+
+    expect(result.current.pullPrompt).toBeNull();
+    expect(h.view.goToFraction).not.toHaveBeenCalled();
+    expect(h.view.select).not.toHaveBeenCalled();
+    expect(h.pushProgressMock).not.toHaveBeenCalled();
+  });
+
+  test('toasts when Hardcover has no recorded progress for the book', async () => {
+    h.pullProgressMock.mockResolvedValueOnce(null as never);
+    const { result } = renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+
+    expect(result.current.pullPrompt).toBeNull();
+    expect(h.toasts).toEqual([
+      { message: 'No reading progress found on Hardcover.', type: 'info' },
+    ]);
+  });
+
+  test('toasts without prompting when local progress already matches Hardcover', async () => {
+    h.state.progress = {
+      location: 'cfi-loc',
+      sectionLabel: 'Chapter 5',
+      pageinfo: { current: 47, next: 48, total: 100 },
+    };
+    const { result } = renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+
+    expect(result.current.pullPrompt).toBeNull();
+    expect(h.toasts).toEqual([
+      { message: 'Reading progress is already up to date.', type: 'info' },
+    ]);
+  });
+
+  test('formats audiobook progress as an approximate percentage', async () => {
+    h.pullProgressMock.mockResolvedValueOnce({
+      fraction: 0.25,
+      unit: 'seconds',
+      current: 14500,
+      total: 58000,
+      link: h.resolvedLink,
+    });
+    const { result } = renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+
+    expect(result.current.pullPrompt?.remotePreview).toBe('Approximately 25.00%');
+  });
+
+  test('toasts when Hardcover is not configured', async () => {
+    h.settings.hardcover.enabled = false;
+    renderHook(() => useHardcoverSync('h1-view1'));
+
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+
+    expect(h.pullProgressMock).not.toHaveBeenCalled();
+    expect(h.toasts).toEqual([{ message: 'Configure Hardcover in Settings first.', type: 'info' }]);
+  });
+
+  test('reports auth errors and ignores unmatched errors in the sync health store', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    renderHook(() => useHardcoverSync('h1-view1'));
+
+    h.pullProgressMock.mockRejectedValueOnce(
+      new h.UnmatchedError('Unable to resolve this book in Hardcover'),
+    );
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+    expect(useHardcoverSyncStore.getState().byBook['h1-view1']).toEqual({
+      pending: 0,
+      lastError: null,
+    });
+    expect(h.toasts[0]).toEqual({
+      message: 'Hardcover progress sync failed: Unable to resolve this book in Hardcover',
+      type: 'error',
+    });
+
+    h.pullProgressMock.mockRejectedValueOnce(new h.AuthError('Hardcover token was rejected'));
+    await act(async () => {
+      dispatch('hardcover-pull-progress', { bookKey: 'h1-view1' });
+      await flushMicrotasks();
+    });
+    expect(useHardcoverSyncStore.getState().byBook['h1-view1']).toEqual({
+      pending: 0,
+      lastError: 'Hardcover token was rejected',
+    });
+    expect(h.toasts[1]).toEqual({
+      message: 'Authentication failed. Reconnect in Settings.',
+      type: 'error',
+    });
   });
 });

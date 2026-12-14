@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "இந்தச் சேவையகத்தில் Readest-ஐப் பதிவு செய்ய முடியவில்லை. சேவையக முகவரியைச் சரிபார்க்கவும்.",
   "The sign-in didn’t finish. Start it again from Settings.": "உள்நுழைவு முடிவடையவில்லை. அமைப்புகளிலிருந்து மீண்டும் தொடங்கவும்.",
   "Sign-in did not complete in time": "உள்நுழைவு நேரத்திற்குள் முடிவடையவில்லை",
-  "Updating X-Ray…": "X-Ray புதுப்பிக்கப்படுகிறது…"
+  "Updating X-Ray…": "X-Ray புதுப்பிக்கப்படுகிறது…",
+  "No reading progress found on Hardcover.": "Hardcover-இல் வாசிப்பு முன்னேற்றம் எதுவும் இல்லை.",
+  "Reading progress is already up to date.": "வாசிப்பு முன்னேற்றம் ஏற்கனவே புதுப்பித்த நிலையில் உள்ளது.",
+  "Reading progress synced from Hardcover": "வாசிப்பு முன்னேற்றம் Hardcover-இலிருந்து ஒத்திசைக்கப்பட்டது",
+  "Jump to your reading progress from Hardcover?": "Hardcover-இல் உள்ள உங்கள் வாசிப்பு முன்னேற்றத்திற்கு செல்லவா?"
 }

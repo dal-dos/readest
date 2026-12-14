@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "ثبت Readest در این سرور ممکن نیست. نشانی سرور را بررسی کنید.",
   "The sign-in didn’t finish. Start it again from Settings.": "ورود کامل نشد. آن را از تنظیمات دوباره شروع کنید.",
   "Sign-in did not complete in time": "ورود به‌موقع کامل نشد",
-  "Updating X-Ray…": "در حال به‌روزرسانی X-Ray…"
+  "Updating X-Ray…": "در حال به‌روزرسانی X-Ray…",
+  "No reading progress found on Hardcover.": "هیچ پیشرفت مطالعه‌ای در Hardcover یافت نشد.",
+  "Reading progress is already up to date.": "پیشرفت مطالعه از قبل به‌روز است.",
+  "Reading progress synced from Hardcover": "پیشرفت مطالعه از Hardcover همگام‌سازی شد",
+  "Jump to your reading progress from Hardcover?": "به پیشرفت مطالعه خود از Hardcover بروید؟"
 }

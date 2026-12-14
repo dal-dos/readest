@@ -3108,5 +3108,9 @@
   "Unable to register Readest with this server. Check the server address.": "ไม่สามารถลงทะเบียน Readest กับเซิร์ฟเวอร์นี้ได้ ตรวจสอบที่อยู่เซิร์ฟเวอร์",
   "The sign-in didn’t finish. Start it again from Settings.": "การลงชื่อเข้าใช้ไม่เสร็จสมบูรณ์ เริ่มใหม่จากการตั้งค่า",
   "Sign-in did not complete in time": "การลงชื่อเข้าใช้ไม่เสร็จภายในเวลาที่กำหนด",
-  "Updating X-Ray…": "กำลังอัปเดต X-Ray…"
+  "Updating X-Ray…": "กำลังอัปเดต X-Ray…",
+  "No reading progress found on Hardcover.": "ไม่พบความคืบหน้าการอ่านบน Hardcover",
+  "Reading progress is already up to date.": "ความคืบหน้าการอ่านเป็นปัจจุบันแล้ว",
+  "Reading progress synced from Hardcover": "ซิงค์ความคืบหน้าการอ่านจาก Hardcover แล้ว",
+  "Jump to your reading progress from Hardcover?": "ข้ามไปยังความคืบหน้าการอ่านของคุณจาก Hardcover หรือไม่?"
 }

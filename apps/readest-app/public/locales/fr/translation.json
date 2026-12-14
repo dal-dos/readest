@@ -3266,5 +3266,9 @@
   "Unable to register Readest with this server. Check the server address.": "Impossible d'enregistrer Readest sur ce serveur. Vérifiez l'adresse du serveur.",
   "The sign-in didn’t finish. Start it again from Settings.": "La connexion n'a pas abouti. Recommencez depuis les Paramètres.",
   "Sign-in did not complete in time": "La connexion ne s'est pas terminée à temps",
-  "Updating X-Ray…": "Mise à jour de X-Ray…"
+  "Updating X-Ray…": "Mise à jour de X-Ray…",
+  "No reading progress found on Hardcover.": "Aucune progression de lecture trouvée sur Hardcover.",
+  "Reading progress is already up to date.": "La progression de lecture est déjà à jour.",
+  "Reading progress synced from Hardcover": "Progression de lecture synchronisée depuis Hardcover",
+  "Jump to your reading progress from Hardcover?": "Aller à votre progression de lecture depuis Hardcover ?"
 }

@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "इस सर्वर पर Readest पंजीकृत नहीं हो सका। सर्वर पता जाँचें।",
   "The sign-in didn’t finish. Start it again from Settings.": "साइन इन पूरा नहीं हुआ। सेटिंग्स से इसे फिर से शुरू करें।",
   "Sign-in did not complete in time": "साइन इन समय पर पूरा नहीं हुआ",
-  "Updating X-Ray…": "X-Ray अपडेट हो रहा है…"
+  "Updating X-Ray…": "X-Ray अपडेट हो रहा है…",
+  "No reading progress found on Hardcover.": "Hardcover पर कोई पढ़ने की प्रगति नहीं मिली।",
+  "Reading progress is already up to date.": "पढ़ने की प्रगति पहले से ही अप-टू-डेट है।",
+  "Reading progress synced from Hardcover": "पढ़ने की प्रगति Hardcover से सिंक हो गई",
+  "Jump to your reading progress from Hardcover?": "क्या Hardcover से अपनी पढ़ने की प्रगति पर जाएं?"
 }

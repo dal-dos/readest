@@ -98,7 +98,7 @@ describe('getFlowConnectors', () => {
     ).toBeUndefined();
   });
 
-  it('shows exporters only as sinks', () => {
+  it('shows exporters only as sinks and Hardcover as both a progress source and sink', () => {
     const ctx = context({
       settings: settings({
         readwise: { enabled: true, accessToken: 't' },
@@ -108,7 +108,10 @@ describe('getFlowConnectors', () => {
     });
 
     expect(byId(ctx, 'readwise')).toMatchObject({ sources: [], sinks: ['notes'] });
-    expect(byId(ctx, 'hardcover')).toMatchObject({ sources: [], sinks: ['progress', 'notes'] });
+    expect(byId(ctx, 'hardcover')).toMatchObject({
+      sources: ['progress'],
+      sinks: ['progress', 'notes'],
+    });
     expect(byId(ctx, 'notion')).toMatchObject({ sources: [], sinks: ['notes'] });
   });
 

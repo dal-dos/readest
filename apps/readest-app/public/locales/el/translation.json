@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "Δεν είναι δυνατή η εγγραφή του Readest σε αυτόν τον διακομιστή. Ελέγξτε τη διεύθυνση του διακομιστή.",
   "The sign-in didn’t finish. Start it again from Settings.": "Η σύνδεση δεν ολοκληρώθηκε. Ξεκινήστε την ξανά από τις Ρυθμίσεις.",
   "Sign-in did not complete in time": "Η σύνδεση δεν ολοκληρώθηκε εγκαίρως",
-  "Updating X-Ray…": "Ενημέρωση X-Ray σε εξέλιξη…"
+  "Updating X-Ray…": "Ενημέρωση X-Ray σε εξέλιξη…",
+  "No reading progress found on Hardcover.": "Δεν βρέθηκε πρόοδος ανάγνωσης στο Hardcover.",
+  "Reading progress is already up to date.": "Η πρόοδος ανάγνωσης είναι ήδη ενημερωμένη.",
+  "Reading progress synced from Hardcover": "Η πρόοδος ανάγνωσης συγχρονίστηκε από το Hardcover",
+  "Jump to your reading progress from Hardcover?": "Μετάβαση στην πρόοδο ανάγνωσης από το Hardcover;"
 }

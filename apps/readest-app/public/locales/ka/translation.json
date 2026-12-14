@@ -3187,5 +3187,9 @@
   "Unable to register Readest with this server. Check the server address.": "Readest-ის რეგისტრაცია ამ სერვერზე ვერ მოხერხდა. შეამოწმეთ სერვერის მისამართი.",
   "The sign-in didn’t finish. Start it again from Settings.": "შესვლა არ დასრულდა. დაიწყეთ ხელახლა პარამეტრებიდან.",
   "Sign-in did not complete in time": "შესვლა დროულად არ დასრულდა",
-  "Updating X-Ray…": "X-Ray-ის განახლება მიმდინარეობს…"
+  "Updating X-Ray…": "X-Ray-ის განახლება მიმდინარეობს…",
+  "No reading progress found on Hardcover.": "Hardcover-ზე კითხვის პროგრესი ვერ მოიძებნა.",
+  "Reading progress is already up to date.": "კითხვის პროგრესი უკვე განახლებულია.",
+  "Reading progress synced from Hardcover": "კითხვის პროგრესი დასინქრონდა Hardcover-დან",
+  "Jump to your reading progress from Hardcover?": "გადახვიდეთ Hardcover-ის კითხვის პროგრესზე?"
 }

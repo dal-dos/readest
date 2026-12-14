@@ -3266,5 +3266,9 @@
   "Unable to register Readest with this server. Check the server address.": "Readest nu a putut fi înregistrat pe acest server. Verifică adresa serverului.",
   "The sign-in didn’t finish. Start it again from Settings.": "Conectarea nu s-a încheiat. Reia-o din Setări.",
   "Sign-in did not complete in time": "Conectarea nu s-a încheiat la timp",
-  "Updating X-Ray…": "Se actualizează X-Ray…"
+  "Updating X-Ray…": "Se actualizează X-Ray…",
+  "No reading progress found on Hardcover.": "Nu a fost găsit niciun progres al lecturii pe Hardcover.",
+  "Reading progress is already up to date.": "Progresul lecturii este deja actualizat.",
+  "Reading progress synced from Hardcover": "Progresul lecturii sincronizat din Hardcover",
+  "Jump to your reading progress from Hardcover?": "Sari la progresul lecturii din Hardcover?"
 }

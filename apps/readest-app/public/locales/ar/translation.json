@@ -3503,5 +3503,9 @@
   "Unable to register Readest with this server. Check the server address.": "تعذّر تسجيل Readest على هذا الخادم. تحقّق من عنوان الخادم.",
   "The sign-in didn’t finish. Start it again from Settings.": "لم يكتمل تسجيل الدخول. ابدأه من جديد من الإعدادات.",
   "Sign-in did not complete in time": "لم يكتمل تسجيل الدخول في الوقت المحدد",
-  "Updating X-Ray…": "جارٍ تحديث X-Ray…"
+  "Updating X-Ray…": "جارٍ تحديث X-Ray…",
+  "No reading progress found on Hardcover.": "لم يتم العثور على تقدم قراءة على Hardcover.",
+  "Reading progress is already up to date.": "تقدم القراءة محدّث بالفعل.",
+  "Reading progress synced from Hardcover": "تمت مزامنة تقدم القراءة من Hardcover",
+  "Jump to your reading progress from Hardcover?": "الانتقال إلى تقدم القراءة الخاص بك من Hardcover؟"
 }
